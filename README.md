@@ -21,13 +21,14 @@
  Ensure all tests pass to verify the libary's functionallity on your system.
 
  # Project structure
- File	            Content
- cli.py	            Command line interface
- habit.py	        Habit class
- database.py	    Database class (persistence)
- analytics.py	    Analysis functions
- fixtures.py        Example habits
- test_project.py    Unit tests
+| File | Function |
+|---|---|
+| `cli.py` | Command line interface |
+| `habit.py` | Habit class |
+| `database.py` | Saves and loads habits (SQLite) |
+| `analytics.py` | Streak analysis and filtering |
+| `fixtures.py` | Five example habits with test data |
+| `test_project.py` | Unit tests |
 
  # Additional information
  Docstrings avaible for classes and methods in `PEP 8` and `Google Style` convention.
