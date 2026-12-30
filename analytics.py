@@ -7,8 +7,6 @@ All habit objects are passed via CLI.
 """
 from habit import Periodicity
 
-
-
 def get_current_habits(habits):
     """Return all curently tasked habits.
 
@@ -22,7 +20,6 @@ def get_current_habits(habits):
     for habit in habits:
         names.append(habit.get_name())
     return tuple(names)
-
 
 
 def same_period(habits, period):
@@ -40,7 +37,6 @@ def same_period(habits, period):
         if habit.get_periodicity().value == period.value:
             same_period_habits.append(habit.get_name())
     return tuple(same_period_habits)
-
 
 
 def _streaks(habit):
@@ -68,7 +64,7 @@ def _streaks(habit):
 
     numbers = sorted(set(numbers)) # Count each period only once and sort them in ascending order.
     streaks = []
-    current = 1 # Streak starts at day one.
+    current = 1 # Streak starts at day one (first completion).
     
     for i in range(1, len(numbers)):
         if numbers[i] - numbers[i-1] == 1:
@@ -78,7 +74,6 @@ def _streaks(habit):
             current = 1
     streaks.append(current)
     return streaks
-
 
 
 def longest_streak(habits):
@@ -96,7 +91,6 @@ def longest_streak(habits):
 
     longest_streak = max(all_habits_streaks, default=(0, None))
     return longest_streak
-
 
 
 def habits_longest_streak(habits, habit):

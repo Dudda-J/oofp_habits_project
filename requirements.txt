@@ -1,5 +1,1 @@
-
-
-#Python muss installiert werden (mind. Version XX.XX)
-#Es muss unittest instslliert werden
-#Es muss fire installiert werden +ber pip install fire im terminal (0.7.1 termcolor-3.3.0 ist Stand der Entwicklung)
+fire==0.7.1

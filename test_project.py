@@ -19,8 +19,8 @@ class Test(unittest.TestCase):
         self.habits_fixtures = create_fixture_habits() # Used for analytics-tests
 
 
-    #Ab hier Habits tests ------------------------------------------------------------------------
-    def test_habit_complete(self): # test_habit_complete_adds_completion
+    # Habits tests ------------------------------------------------------------------------
+    def test_habit_complete(self):
         """Checks whether a new habit is created with empty completions, and whether adding completions works successfully"""
         habit = Habit("Test Habit", Periodicity.daily)
         start_len = len(habit.get_completions())
@@ -56,13 +56,12 @@ class Test(unittest.TestCase):
         self.assertEqual(2, len(habit.get_completions()))
 
 
-    # Ab hier Analytics tests --------------------------------------------------------------------
-    
+    # Analytics tests --------------------------------------------------------------------
     def test_weekly_max_streak(self):
         """Checks the streak calculation for a habit using a simple completion list (daily & weekly)."""
         self.assertEqual(4, analytics.habits_longest_streak(self.habits_fixtures, "sport"))
-        self.assertEqual(28, analytics.habits_longest_streak(self.habits_fixtures, "teeth brushing")) # First value is expected '3', second value is determined
-    
+        self.assertEqual(28, analytics.habits_longest_streak(self.habits_fixtures, "teeth brushing"))
+
 
     def test_analytics_current_habits(self):
         """current_habits returns all habits of the given list. Expected: 5"""
@@ -70,7 +69,7 @@ class Test(unittest.TestCase):
         self.assertEqual(len(self.habits_fixtures), len(result))
 
 
-    def test_analytics_current_habits_empty_list(self): # Evtl. Löschen
+    def test_analytics_current_habits_empty_list(self):
         """current_habits returns an empty result for an empty list."""
         result = analytics.get_current_habits([])
         self.assertEqual(0, len(result))
@@ -79,7 +78,7 @@ class Test(unittest.TestCase):
     def test_analytics_same_period_daily(self):
         """same_period returns only the daily habits of the list. Checks whether the filter is correctly applied by period."""
         dailys = analytics.same_period(self.habits_fixtures, Periodicity.daily)
-        self.assertEqual(("teeth brushing", "cleaning", "vacuum"), dailys) # Hier die in Fixtures eingetragenen Dailys eintragen
+        self.assertEqual(("teeth brushing", "cleaning", "vacuum"), dailys)
 
 
     def test_analytics_same_period_weekly(self):
@@ -119,7 +118,6 @@ class Test(unittest.TestCase):
         self.assertIsNone(name)
 
 
-    # EIGENE TESTFÄLLE DER TESTGEDANKEN IN DEN FIXTURES ABFRAGEN:
     def test_analytics_several_completions_one_streak_count(self):
         """Several completions on the same day are stored, but count as one streak increment."""
         self.assertEqual(3, analytics.habits_longest_streak(self.habits_fixtures, "vacuum"))

@@ -8,9 +8,8 @@ import analytics
 from database import Database
 from habit import Habit, Periodicity
 from datetime import datetime
-
-#SOLLTE ICH EINE FLÜSSIGERE CLI BAUEN, mit zwischenfragen, etc. also richtig wie programmstart, nicht terminaml abfragen?
-
+import shlex
+from fixtures import create_fixture_habits
 
 #Internal method
 def _get_db():
@@ -35,7 +34,7 @@ def list_habits():
     else:
         print(len(habits), "Habits found:")
         for habit in habits:
-            print(habit.get_name(), habit.get_periodicity().value, habit.get_completions()) # Chosen habit attributes to show.
+            print(habit.get_name(),"-", habit.get_periodicity().value, "; ".join(t.strftime("%H:%M-%d.%m.%Y") for t in habit.get_completions()))
 
 
 def add(name, period):
@@ -139,17 +138,39 @@ def habits_streak(habit):
     else:
         print("The longest streak is", result)
 
+
 def load_examples():
-    """DOCSTRING"""
-    # Soll die fixtures laden falls gewünscht.
+    """Saves the predefined example habits (test-fixtures) and their completions to the database,
+       to ensure complex usage of the app."""
+    dbf = _get_db()
+    existing = [habit.get_name() for habit in dbf.list_habits()]
+
+    for habit in create_fixture_habits():
+        if habit.get_name() in existing:
+            print("Habit ", habit.get_name(), " already exists.")
+            continue
+        dbf.save_habit(habit)
+        for timestamp in habit.get_completions():
+            dbf.save_completion(habit, timestamp)
+        print(habit.get_name(), "loaded successfully.")
     return
 
 
+def delete_all():
+    """Delete all saved habits from database."""
+    if not _get_db().list_habits():
+        print("No habits saved, nothing to delete.")
+        return
+    
+    for habit in _get_db().list_habits():
+        _get_db().delete_habit(habit.get_name())
 
-# Start the command line interface. Each key is the command used in the terminal, each value is the function that Fire (CLI-module) calls.
+    print("Habits are deleted. Database is empty.")
+
+
 if __name__ == "__main__":
-    fire.Fire({
-        "list": list_habits, # Delete later. "list_habits" is a database method. Used here for internal purposes only.
+    commands = {
+        "list": list_habits,
         "add":  add,
         "complete": complete,
         "delete": delete,
@@ -157,5 +178,37 @@ if __name__ == "__main__":
         "same": same_period,
         "longest": longest_streak,
         "streak": habits_streak,
-        "examples": load_examples
-    })
+        "examples": load_examples,
+        "delete-all": delete_all
+    }
+
+
+    #Explanations in the terminal
+    hints = {
+        "add": "[name (continuous)] [daily/weekly]",
+        "complete": "[name]",
+        "delete": "[name]",
+        "same": "[daily/weekly]",
+        "streak": "[name]"
+    }
+    print("Welcome to your habit tracker!\nAvaible commands are listed below. " \
+          "Chose command and complete as shown, using own input.")
+    for comm in commands:
+        print(comm, hints.get(comm, ''))
+    print("Type “exit” to exit the program.")
+
+
+    while True:
+        user_input = input("> ").strip()
+
+        if user_input == "exit":
+            break
+        if not user_input:
+            continue
+
+        try:
+            fire.Fire(commands, command=shlex.split(user_input))
+        except SystemExit:
+            pass # Fire-error does not exit program
+        except Exception as error:
+            print("Error:", error)

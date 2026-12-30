@@ -4,15 +4,12 @@ from habit import Habit
 from habit import Periodicity
 import sqlite3
 
-
-
 class Database:
     """Store and load habits and their completions in a SQLite database.
 
     The data is kept in two tables: habits and completions.
     Each completion is linked to its habit via the habit name.
     """
-
 
     def __init__(self, filename):
         """Create a new database.
@@ -26,8 +23,7 @@ class Database:
         
         self.database_file = sqlite3.connect(filename)
         self.database_file.execute("PRAGMA foreign_keys = ON")
-        self.create_tables()
-
+        self._create_tables()
 
 
     def _create_tables(self):
@@ -48,7 +44,6 @@ class Database:
         self.database_file.commit()
 
 
-    
     def save_habit(self, habit):
         """Save a habit into the database.
 
@@ -65,7 +60,6 @@ class Database:
             ))
         self.database_file.commit()
         habit.id = cursor.lastrowid # Id is automatically stored internally.
-
 
 
     def save_completion(self, habit, timestamp):
@@ -85,7 +79,6 @@ class Database:
         self.database_file.commit()
 
 
-
     def delete_habit(self, name) -> bool:
         """Delete a habit and all its completions from the database.
 
@@ -101,8 +94,7 @@ class Database:
         return cursor.rowcount > 0 # Rowcount is the number of deleted rows (0 means nothing was found).
 
 
-
-    #Test method for CLI display
+    #(Test method) for CLI display - not required
     def list_habits(self):
         """Load all habits stored in the database (temporaryinternal test method).
 

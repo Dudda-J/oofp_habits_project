@@ -1,17 +1,33 @@
 # My Habit tracking App
- Kleine Beschreibung des Projekts
+ A command line application to create, complete and analyse daily and weekly habits. It is written in Python and stores the data in a SQLite database (habits.db).
 
- # Was ist es?
- bla
-
- # Installation
- pip install -r requirments.txt
+ # Requirments
+ - Python 3.12
+ - Packages listed in requirements.txt (fire)
 
  # Usage
- Starte "python main.py" and follow instructions on screen
+ All commands have to be run in a terminal opened in the project folder.
+
+ # Installation
+ `pip install -r requirments.txt`
+
+ # Start the program
+  Start the program with `python cli.py` and follow the instructions on screen. The program shows the available commands and how to enter them.
 
  # Tests
- unittest . # Oder wie wirds bei unittest gemacht? Test fixtures via cli call "examples" vorhanden
+ Type for predefined tests:
+ `python -m unittest`
 
- # Zusatzinfos
- Docstrings nach PEP 27 vorhanden
+ Ensure all tests pass to verify the libary's functionallity on your system.
+
+ # Project structure
+ File	            Content
+ cli.py	            Command line interface
+ habit.py	        Habit class
+ database.py	    Database class (persistence)
+ analytics.py	    Analysis functions
+ fixtures.py        Example habits
+ test_project.py    Unit tests
+
+ # Additional information
+ Docstrings avaible for classes and methods in `PEP 8` and `Google Style` convention.

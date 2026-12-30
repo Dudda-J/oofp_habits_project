@@ -2,8 +2,6 @@
 from enum import Enum
 from datetime import datetime
 
-
-
 class Periodicity(Enum):
     """Define how often a habit has to be completed as allowed inputs."""
     daily = "daily"
